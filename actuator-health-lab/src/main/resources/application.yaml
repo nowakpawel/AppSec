@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: actuator-health-lab
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      probes:
+        enabled: false
+lab:
+  grant-database:
+    available: true
