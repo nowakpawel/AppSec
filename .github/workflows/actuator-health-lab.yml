@@ -18,7 +18,7 @@ on:
         default: false
 
 permissions:
-  conrtents: read
+  contents: read
 
 jobs:
   test:
