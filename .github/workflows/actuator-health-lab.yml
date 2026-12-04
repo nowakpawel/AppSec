@@ -38,13 +38,13 @@ jobs:
           java-version: '21'
 
       - name: Test deployment configuration
-        if: ${{ !inputs.negative_conrol }}
+        if: ${{ !inputs.negative_control }}
         run: ./mvnw --batch-mode clean test
 
       - name: Demonstrate diagnostic data exposure
         if: ${{ inputs.negative_control }}
         env:
           SPRING_PROFILES_ACTIVE: negative-control
-          run: >-
+        run: >-
             ./mvnw --batch-mode
             '-Dtest=PublicHealthEndpointTest#anonymousClientReceivesOnlyUpStatusWhenPortalIsHealthy' test
