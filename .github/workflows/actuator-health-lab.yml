@@ -3,13 +3,13 @@ name: Actuator health lab
 on:
   push:
     paths:
-       - 'actuator-health-lab/**'
-       - '.github/workflows/actuator-health-lab.yml'
+      - 'actuator-health-lab/**'
+      - '.github/workflows/actuator-health-lab.yml'
 
   pull_request:
     paths:
-        - 'actuator-health-lab/**'
-        - '.github/workflows/actuator-health-lab.yml'
+      - 'actuator-health-lab/**'
+      - '.github/workflows/actuator-health-lab.yml'
   workflow_dispatch:
     inputs:
       negative_control:
