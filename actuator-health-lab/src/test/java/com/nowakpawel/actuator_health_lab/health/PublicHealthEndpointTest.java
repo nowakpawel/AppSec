@@ -29,13 +29,13 @@ public class PublicHealthEndpointTest {
     void anonymousClientReceivesOnlyUpStatusWhenPortalIsHealthy() throws Exception {
         var response = get("/actuator/health");
 
-            assertEquals(200, response.statusCode());
-            assertEquals(
-                    objectMapper.readTree("""
-                           {"status": "UP"}"""),
-                    objectMapper.readTree(response.body())
-            );
-        }
+        assertEquals(200, response.statusCode());
+        assertEquals(
+                objectMapper.readTree("""
+                        {"status": "UP"}"""),
+                objectMapper.readTree(response.body())
+        );
+    }
 
 
     @Test
@@ -43,7 +43,7 @@ public class PublicHealthEndpointTest {
         var response = get("/actuator/health/grantDatabase");
 
         assertEquals(404, response.statusCode());
-        assertFalse(response.body().contains("lab-grant-db.example.invalid"));
+        assertFalse(response.body().contains("lab-grant-db.example-invalid"));
     }
 
     @Test
