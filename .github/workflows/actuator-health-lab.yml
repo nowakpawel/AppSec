@@ -1,0 +1,50 @@
+name: Actuator health lab
+
+on:
+  push:
+    paths:
+       - 'actuator-health-lab/**'
+       - '.github/workflows/actuator-health-lab.yml'
+
+  pull_request:
+    paths:
+        - 'actuator-health-lab/**'
+        - '.github/workflows/actuator-health-lab.yml'
+  workflow_dispatch:
+    inputs:
+      negative_control:
+        description: 'Demonstrate the expected failure with health details are public'
+        type: boolean
+        default: false
+
+permissions:
+  conrtents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: actuator-health-lab
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+
+      - name: Set up Java21
+        uses: action/checkout@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Test deployment configuration
+        if: ${{ !inputs.negative_conrol }}
+        run: ./mvnw --batch-mode clean test
+
+      - name: Demonstrate diagnostic data exposure
+        if: ${{ inputs.negative_control }}
+        env:
+          SPRING_PROFILES_ACTIVE: negative-control
+          run: >-
+            ./mvnw --batch-mode
+            '-Dtest=PublicHealthEndpointTest#anonymousClientReceivesOnlyUpStatusWhenPortalIsHealthy' test
