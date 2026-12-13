@@ -1,0 +1,25 @@
+<!doctype>
+<html>
+<body>
+<h3>Transfer</h3>
+<input id="from" type="number" value="1" readonly>
+<input id="to" type="number" value="2" readonly>
+<input id="amount" type="number" min="0.01" max="500" step="0.01">
+<button onclick="send()">Transfer</button>
+<pre id="out"></pre>
+<script>
+    function send() {
+        const amount = parseFloat(document.getElementById('amount').value);
+        if (!(amount >= 0.01 && amount <= 500)) {
+            document.getElementById('out').textContent = 'Amount must be 0.01 to 500';
+            return;
+        }
+        fetch('api/transfers', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({fromId: 1, toId: 2, amount: amount})
+        }).then(r => r.text()).then(t => document.getElementById('out').textContent = t);
+    }
+</script>
+</body>
+</html>
