@@ -26,9 +26,9 @@ Java 21 · Spring Boot 3 · Spring Security · Keycloak · Docker · minikube ·
 ### Chapter 1: Web boundaries & untrusted input
 - [x] Vulnerable transfer API + client-side-only validation (`ch1-vulnerable`)
 - [x] Attack script + vulnerable-state results (`docs/ch1/attacks.sh`)
-- [ ] Same script re-run against the fixed version
-- [ ] Fix: Bean Validation, business rules in service layer, safe error handling
-- [ ] Tests proving each attack fails (`ch1-fixed`)
+- [x] Same script re-run against the fixed version
+- [x] Fix: Bean Validation, business rules in service layer, safe error handling
+- [x] Tests proving each attack fails (`ch1-fixed`)
 - [ ] Post published: _link_
 
 ### Chapter 2: Identity & delegated access
@@ -62,6 +62,9 @@ Java 21 · Spring Boot 3 · Spring Security · Keycloak · Docker · minikube ·
 - [ ] Incident response runbook
 - [ ] EU regulatory mapping (GDPR Art. 32, NIS2, Cyber Resilience Act)
 - [ ] Post published: _link_
+
+## Known issues
+See [docs/ch1/findings.md](docs/ch1/findings.md). Tracked, intentionally, not fixed yet 
 
 ## Running locally
 `./mvnw spring-boot:run`
