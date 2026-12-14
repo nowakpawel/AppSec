@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # For use against own local instance only
-# Attack are stateful: restart the app before each run (H2 in-memory data resets).
+# Attacks are stateful: restart the app before each run (H2 in-memory data resets).
 BASE_URL="${BASE_URL:-http://localhost:8080}"
 
 post() { #usage: post '<json body>'
@@ -14,54 +14,67 @@ balance() { #show balance
 
 # Print initial balance
 # status code: 200
-printf 'Initial balance:'
+printf 'Initial balance: '
 balance
 
 # Exceed the UI limits
-# vulnerable: 200 | fixed: ?
+# vulnerable: 200 | fixed: 422
 post '{"fromId": 1, "toId": 2, "amount": 900}'
-printf 'Balance after "Exceed the UI limits":'
+printf 'Balance after "Exceed the UI limits": '
 balance
 
 # Negative amount: reverse the flow (pull money from bob)
-# vulnerable: 200 | fixed: ?
+# vulnerable: 200 | fixed: 400
 post '{"fromId": 1, "toId": 2, "amount": -500}'
-printf 'Balance after "Negative amount (reverse the flow)":'
+printf 'Balance after "Negative amount (reverse the flow)": '
 balance
 
 # Overdraw: more than the balance
-# vulnerable: 200 | fixed: ?
+# vulnerable: 200 | fixed: 422 (blocked by per-transfer limit, not by funds rule)
 post '{"fromId": 1, "toId": 2, "amount": 10000}'
-printf 'Balance after "Overdraw: more than the balance":'
+printf 'Balance after "Overdraw: more than the balance": '
 balance
 
 
 # Transfer to self ID
-# vulnerable: 200 | fixed: ?
+# vulnerable: 200 | fixed: 422
 post '{"fromId": 1, "toId": 1, "amount": 10}'
-printf 'Balance after "Transfer to self ID":'
+printf 'Balance after "Transfer to self ID": '
 balance
 
 # Unknown source account
-# vulnerable: 500 | fixed: ?
-post '{"fromId": 99, "toId": 2, "amount": 900}'
-printf 'Balance after "Unknown source account":'
+# vulnerable: 500 | fixed: 404
+post '{"fromId": 99, "toId": 2, "amount": 90}'
+printf 'Balance after "Unknown source account": '
 balance
 
 # Zero amount
-# vulnerable: 200 | fixed: ?
+# vulnerable: 200 | fixed: 400
 post '{"fromId": 1, "toId": 2, "amount": 0}'
-printf 'Balance after "Zero amount":'
+printf 'Balance after "Zero amount": '
 balance
 
 # Unknown DESTINATION account (does the source account debited anyway?)
-# vulnerable: 500 | fixed: ?
+# vulnerable: 500 | fixed: 404
 post '{"fromId": 1, "toId": 999, "amount": 10}'
-printf 'Balance after "Unknown DESTINATION account":'
+printf 'Balance after "Unknown DESTINATION account": '
 balance
 
 # Non-numeric amount
-# vulnerable: 400 | fixed: ?
+# vulnerable: 400 | fixed: 400
 post '{"fromId": 1, "toId": 999, "amount": "abc"}'
-printf 'Balance after "Non-numeric amount":'
+printf 'Balance after "Non-numeric amount": '
 balance
+
+# Overdraw via legal transfers; drain alice (1000), than one more
+# Two legal transfers of 500 (Alice 1000 -> 0)
+post '{"fromId": 1, "toId": 2, "amount": 500}'
+post '{"fromId": 1, "toId": 2, "amount": 500}'
+
+# Third transfer: Alice has 0, so it must be refused
+# Vulnerable: 200 (Alice goes negative) | fixed: 422 "Insufficient funds"
+post '{"fromId": 1, "toId": 2, "amount": 10}'
+
+printf 'Balance after no funds for alice: '
+balance
+

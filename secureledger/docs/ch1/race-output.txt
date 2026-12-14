@@ -1,0 +1,7 @@
+Before: 
+[{"owner":"alice","balance":1000.00,"id":1},{"owner":"bob","balance":1000.00,"id":2}]
+      1  
+     19  200
+      1 200
+After: 
+[{"owner":"alice","balance":800.00,"id":1},{"owner":"bob","balance":1200.00,"id":2}]
