@@ -29,7 +29,7 @@ Java 21 · Spring Boot 3 · Spring Security · Keycloak · Docker · minikube ·
 - [x] Same script re-run against the fixed version
 - [x] Fix: Bean Validation, business rules in service layer, safe error handling
 - [x] Tests proving each attack fails (`ch1-fixed`)
-- [ ] Post published: _link_
+- [x] Post published: [Night 1: Input validation is not security](https://nowakpawel.github.io/posts/Input-validation-is-not-security/)
 
 ### Chapter 2: Identity & delegated access
 - [ ] Keycloak in Docker Compose, realm configured
